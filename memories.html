@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Memories ❤️</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff5f8f, #ff8fb1, #ffd6e0);
+        overflow: hidden;
+        padding: 20px;
+      }
+
+      /* Background Glow */
+
+      body::before,
+      body::after {
+        content: "";
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        border-radius: 50%;
+        filter: blur(90px);
+        z-index: -1;
+      }
+
+      body::before {
+        background: #ff3d71;
+        top: -120px;
+        left: -120px;
+        opacity: 0.35;
+      }
+
+      body::after {
+        background: white;
+        bottom: -120px;
+        right: -120px;
+        opacity: 0.3;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 430px;
+
+        background: rgba(255, 255, 255, 0.18);
+
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+
+        border: 1px solid rgba(255, 255, 255, 0.3);
+
+        border-radius: 28px;
+
+        overflow: hidden;
+
+        box-shadow:
+          0 20px 45px rgba(0, 0, 0, 0.25),
+          inset 0 1px 1px rgba(255, 255, 255, 0.4);
+
+        animation: fadeUp 0.8s ease;
+      }
+
+      .left {
+        overflow: hidden;
+      }
+
+      .left img {
+        width: 100%;
+        height: 290px;
+        object-fit: cover;
+        display: block;
+
+        transition: 0.6s;
+      }
+
+      .left img:hover {
+        transform: scale(1.05);
+      }
+
+      .right {
+        padding: 28px;
+        text-align: center;
+      }
+
+      h2 {
+        color: white;
+        font-size: 30px;
+        margin-bottom: 18px;
+        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      }
+
+      p {
+        color: rgb(43, 40, 40);
+        line-height: 1.8;
+        font-size: 16px;
+        opacity: 0.95;
+      }
+
+      button {
+        margin-top: 28px;
+        width: 100%;
+        padding: 15px;
+
+        border: none;
+        border-radius: 40px;
+
+        background: linear-gradient(135deg, #ff3d71, #ff7eb3);
+
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+
+        cursor: pointer;
+
+        transition: 0.35s;
+
+        box-shadow: 0 12px 25px rgba(255, 61, 113, 0.35);
+      }
+
+      button:hover {
+        transform: translateY(-4px);
+
+        box-shadow: 0 18px 35px rgba(255, 61, 113, 0.45);
+      }
+
+      button:active {
+        transform: scale(0.97);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Floating Hearts */
+
+      .hearts span {
+        position: absolute;
+        font-size: 28px;
+        animation: float 8s linear infinite;
+        opacity: 0.6;
+      }
+
+      .hearts span:nth-child(1) {
+        left: 8%;
+        animation-delay: 0s;
+      }
+
+      .hearts span:nth-child(2) {
+        left: 28%;
+        animation-delay: 2s;
+      }
+
+      .hearts span:nth-child(3) {
+        left: 50%;
+        animation-delay: 4s;
+      }
+
+      .hearts span:nth-child(4) {
+        left: 72%;
+        animation-delay: 1s;
+      }
+
+      .hearts span:nth-child(5) {
+        left: 90%;
+        animation-delay: 3s;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) scale(0.8);
+          opacity: 0;
+        }
+
+        20% {
+          opacity: 0.8;
+        }
+
+        100% {
+          transform: translateY(-120px) scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .card {
+          max-width: 100%;
+        }
+
+        .left img {
+          height: 250px;
+        }
+
+        .right {
+          padding: 22px;
+        }
+
+        h2 {
+          font-size: 26px;
+        }
+
+        p {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="left">
+        <img id="memoryImage" src="Image/moment1.png" />
+      </div>
+
+      <div class="right">
+        <h2 id="title">First Chat 💬</h2>
+
+        <p id="description">
+          Intha movie nalatha ni enaku kidacha 🥺 unna enaku romba pidikum di
+          ana ipo vara en ni enaku ivalo late ah kidacha trla😶
+        </p>
+
+        <button onclick="nextMemory()">Next Memory ➜</button>
+      </div>
+    </div>
+
+    <script>
+      let current = 0;
+
+      const memories = [
+        {
+          title: "First Chat 💬",
+          image: "Image/moment1.png",
+          description:
+            "Intha movie nalatha ni enaku kidacha 🥺 unna enaku romba pidikum di ana ipo vara en ni enaku ivalo late ah kidacha trla😶 ana nan enaku love la set akathu iruthe apo tha di namma intha movie ponom",
+        },
+
+        {
+          title: "First Call 📞",
+          image: "Image/moment3.png",
+          description:
+            "Ni enaku first time call pannurapa enaku theriyathu namma love pannuvonu ana call la epoyume santa tha varuthu plzz konjam kammi pannalam la",
+        },
+
+        {
+          title: "Fights 🥺",
+          image: "Image/moment2.png",
+          description:
+            "intha movie mathiri thaa neraya santa varuthu unta na onu tha kekanum evalo santa vanthalum vitu poiratha di ",
+        },
+
+        {
+          title: "Best Memory ❤️",
+          image: "Image/moment4.png",
+          description:
+            "Ipo unaku thonum iven olunganu Sry Romba bad word pesite ana ethume venum nu pesala di nan kammi panna try panure ana Madharasi movie ennala maraka mudiyathu di chellame antha 20second apo oru look vita paru mothama sajuta di apo viluntha vanthaa ipo vara ela mudiyalaa",
+        },
+      ];
+
+      function nextMemory() {
+        current++;
+
+        if (current >= memories.length) {
+          window.location.href = "final.html";
+          return;
+        }
+
+        document.getElementById("title").innerText = memories[current].title;
+
+        document.getElementById("description").innerText =
+          memories[current].description;
+
+        document.getElementById("memoryImage").src = memories[current].image;
+      }
+    </script>
+  </body>
+</html>

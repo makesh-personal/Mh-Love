@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(-45deg, #ff4d6d, #ff758f, #ff99ac, #ffd6e0);
+        background-size: 400% 400%;
+        animation: g 10s infinite;
+      }
+      @keyframes g {
+        0% {
+          background-position: 0 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0 50%;
+        }
+      }
+      .card {
+        padding: 40px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(18px);
+        text-align: center;
+        color: #fff;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+      }
+      .logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        font-size: 64px;
+        font-weight: bold;
+      }
+      .heart {
+        animation: b 0.8s infinite;
+      }
+      @keyframes b {
+        50% {
+          transform: scale(1.3);
+        }
+      }
+      .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 26px;
+        background: #fff;
+        color: #ff4d6d;
+        text-decoration: none;
+        border-radius: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h3 style="color: black;"> Happy Birthday Di Cellame 😘❤️</h3>
+      <h1 id="cd"></h1>
+      <a class="btn" href="password.html">Click Pannu di Chellame 😘</a>
+    </div>
+    <script>
+      const target = new Date(new Date().getFullYear(), 7, 26);
+      function tick() {
+        let d = target - new Date();
+        if (d < 0) {
+          cd.textContent = "Today!";
+          return;
+        }
+        let days = Math.floor(d / 86400000);
+        let h = Math.floor((d % 86400000) / 3600000);
+        let m = Math.floor((d % 3600000) / 60000);
+        let s = Math.floor((d % 60000) / 1000);
+        cd.textContent = `${days} D : ${h} H : ${m} M : ${s}s`;
+      }
+      setInterval(tick, 1000);
+      tick();
+    </script>
+  </body>
+</html>
